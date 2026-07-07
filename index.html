@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Anjali — Creative Full-Stack Developer Portfolio. Building bold, fast, and interactive web experiences.">
+  <title>Anjali — Creative Full-Stack Developer</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Baloo+2:wght@800;900&family=Inter:wght@500;700;900&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/src/styles.css">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%23e63946%22/></svg>">
+</head>
+<body>
+
+  <!-- Full-Screen Transition Curtain -->
+  <div class="transition-curtain" id="curtain">
+    <div class="curtain-panel panel-red"></div>
+    <div class="curtain-panel panel-blue"></div>
+    <div class="curtain-panel panel-yellow"></div>
+  </div>
+
+  <!-- Custom Neo-brutalist Cursor -->
+  <div class="custom-cursor" id="custom-cursor"></div>
+
+  <!-- Main Container -->
+  <div class="app-container">
+    
+    <!-- Header / Navbar -->
+    <header class="app-header">
+      <!-- Left Logo/Icon -->
+      <a href="#hero" class="header-logo" id="nav-logo">
+        <div class="logo-shapes">
+          <span class="logo-shape circle red"></span>
+          <span class="logo-shape square blue"></span>
+          <span class="logo-shape triangle yellow"></span>
+        </div>
+        <span class="logo-text">ANJALI</span>
+      </a>
+      
+      <!-- Desktop Nav (Pill Container) -->
+      <nav class="desktop-nav-pill">
+        <a href="#work" class="nav-link-pill active">WORK</a>
+        <a href="#about" class="nav-link-pill">ABOUT</a>
+        <a href="#toolbox" class="nav-link-pill">TOOLBOX</a>
+        <a href="#timeline" class="nav-link-pill">TIMELINE</a>
+        <a href="#playground" class="nav-link-pill">PLAYGROUND</a>
+        <a href="/contact.html" class="nav-link-pill">CONTACT</a>
+      </nav>
+
+      <!-- Header Controls -->
+      <div class="header-controls">
+        <!-- Audio Synth Toggle -->
+        <button class="control-btn" id="audio-toggle" aria-label="Toggle Sound Effects">
+          <svg class="icon sound-off-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <svg class="icon sound-on-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button class="control-btn" id="theme-toggle" aria-label="Toggle Light/Dark Theme">
+          <svg class="icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon moon-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Say Hello Button -->
+        <a href="/contact.html" class="btn-header-contact">
+          SAY HELLO
+          <svg class="arrow-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Nav Overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav">
+      <nav class="mobile-nav-links">
+        <a href="#work" class="mobile-nav-link active">WORK</a>
+        <a href="#about" class="mobile-nav-link">ABOUT</a>
+        <a href="#toolbox" class="mobile-nav-link">TOOLBOX</a>
+        <a href="#timeline" class="mobile-nav-link">TIMELINE</a>
+        <a href="#playground" class="mobile-nav-link">PLAYGROUND</a>
+        <a href="/contact.html" class="mobile-nav-link">CONTACT</a>
+        <a href="/contact.html" class="btn-mobile-contact">SAY HELLO</a>
+      </nav>
+    </div>
+
+    <!-- MAIN VIEWS (Single Page Layout) -->
+    <main class="views-wrapper">
+
+      <!-- 1. HERO SECTION -->
+      <section id="hero" class="hero-section-neo">
+        <div class="hero-grid-line"></div>
+        <div class="hero-horizontal-line"></div>
+        <div class="hero-content-box">
+          <div class="hero-text-side">
+            <div class="hero-intro-text uppercase">HELLO.</div>
+            <div class="hero-intro-text uppercase">I’M</div>
+            <div class="hero-name-row">
+              <h1 class="hero-main-name">ANJALI</h1>
+              <div class="hero-vertical-red-bar"></div>
+            </div>
+            
+            <div class="hero-title-badge border-black">
+              CREATIVE FULL STACK DEVELOPER
+            </div>
+            
+            <p class="hero-desc-text">
+              I design and build beautiful digital experiences powered by code, motion, and AI.
+            </p>
+          </div>
+          
+          <!-- Indicator arrow -->
+          <div class="hero-scroll-indicator font-mono">
+            <span class="scroll-text-label uppercase">SCROLL</span>
+            <div class="scroll-text-line"></div>
+            <a href="#work" class="scroll-arrow-link" aria-label="Scroll Down">
+              <svg class="arrow-down-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <polyline points="19 12 12 19 5 12"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Hero Floating Shapes -->
+          <div class="hero-geometric-shapes">
+            <!-- Yellow Diamond (tilted square) -->
+            <div class="geo-shape shape-yellow-square drag-shape" title="Drag me!"></div>
+            <!-- Blue Circle -->
+            <div class="geo-shape shape-blue-circle drag-shape" title="Drag me!"></div>
+            <!-- Green Triangle -->
+            <div class="geo-shape shape-green-triangle drag-shape" title="Drag me!"></div>
+            <!-- Red Outline Circle -->
+            <div class="geo-shape shape-red-hollow drag-shape" title="Drag me!"></div>
+            <!-- Small Red Diamond above ANJALI -->
+            <div class="geo-shape shape-red-diamond drag-shape" title="Drag me!"></div>
+            <!-- Pointer dot -->
+            <div class="geo-shape shape-pointer drag-shape" title="Drag me!"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. SELECTED WORK SECTION -->
+      <section id="work" class="selected-work-section-neo bg-black text-white">
+        <div class="selected-work-header">
+          <h2 class="work-section-title uppercase">Selected Work</h2>
+          <a href="https://github.com/0xanjalii" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-view-all">
+            VIEW ALL PROJECTS
+          </a>
+        </div>
+
+        <!-- 6 Projects Grid -->
+        <div class="work-projects-grid">
+          
+          <!-- Project 1: NexusEye -->
+          <article class="neo-project-card" data-tilt>
+            <div class="card-top-header border-bottom">
+              <span class="card-badge-shape circle red"></span>
+              <span class="card-meta-year font-mono">2024</span>
+            </div>
+            <div class="card-inner-body">
+              <h3 class="card-title uppercase">NEXUS EYE</h3>
+              <p class="card-desc">
+                Computer vision dashboard that watches, tags and alerts on live camera feeds.
+              </p>
+              <div class="card-tags font-mono">
+                <span class="tag-pill">TYPESCRIPT</span>
+                <span class="tag-pill">AI VISION</span>
+                <span class="tag-pill">PUBLIC</span>
+              </div>
+              <div class="card-links border-top font-mono">
+                <a href="https://github.com/anjali/nexuseye" target="_blank" rel="noopener noreferrer" class="card-link">GITHUB</a>
+                <a href="#" class="card-link">LIVE</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: AuraAI -->
+          <article class="neo-project-card" data-tilt>
+            <div class="card-top-header border-bottom">
+              <span class="card-badge-shape diamond blue"></span>
+              <span class="card-meta-year font-mono">2024</span>
+            </div>
+            <div class="card-inner-body">
+              <h3 class="card-title uppercase">AURA AI</h3>
+              <p class="card-desc">
+                Personal AI companion that senses mood from text and adapts its tone in realtime.
+              </p>
+              <div class="card-tags font-mono">
+                <span class="tag-pill">REACT + LLM</span>
+                <span class="tag-pill">AI TOOL</span>
+                <span class="tag-pill">LIVE</span>
+              </div>
+              <div class="card-links border-top font-mono">
+                <a href="https://github.com/anjali/auraai" target="_blank" rel="noopener noreferrer" class="card-link">GITHUB</a>
+                <a href="#" class="card-link">LIVE</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Arcadia -->
+          <article class="neo-project-card" data-tilt>
+            <div class="card-top-header border-bottom">
+              <span class="card-badge-shape triangle black"></span>
+              <span class="card-meta-year font-mono">2024</span>
+            </div>
+            <div class="card-inner-body">
+              <h3 class="card-title uppercase">ARCADIA</h3>
+              <p class="card-desc">
+                Retro arcade game hub with a shared leaderboard and pixel-perfect emulation UI.
+              </p>
+              <div class="card-tags font-mono">
+                <span class="tag-pill">TYPESCRIPT</span>
+                <span class="tag-pill">GAME HUB</span>
+                <span class="tag-pill">LIVE</span>
+              </div>
+              <div class="card-links border-top font-mono">
+                <a href="https://github.com/anjali/arcadia" target="_blank" rel="noopener noreferrer" class="card-link">GITHUB</a>
+                <a href="#" class="card-link">LIVE</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: Gapi-Macro-Services -->
+          <article class="neo-project-card" data-tilt>
+            <div class="card-top-header border-bottom">
+              <span class="card-badge-shape circle green"></span>
+              <span class="card-meta-year font-mono">2024</span>
+            </div>
+            <div class="card-inner-body">
+              <h3 class="card-title uppercase">GAPI-MACRO-SERVICES</h3>
+              <p class="card-desc">
+                Whimsical microservices dashboard that handles high-throughput messaging.
+              </p>
+              <div class="card-tags font-mono">
+                <span class="tag-pill">GO</span>
+                <span class="tag-pill">REDIS</span>
+                <span class="tag-pill">PUBLIC</span>
+              </div>
+              <div class="card-links border-top font-mono">
+                <a href="https://github.com/anjali/gapi" target="_blank" rel="noopener noreferrer" class="card-link">GITHUB</a>
+                <a href="#" class="card-link">LIVE</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 5: Promptopia -->
+          <article class="neo-project-card" data-tilt>
+            <div class="card-top-header border-bottom">
+              <span class="card-badge-shape diamond red"></span>
+              <span class="card-meta-year font-mono">2024</span>
+            </div>
+            <div class="card-inner-body">
+              <h3 class="card-title uppercase">PROMPTOPIA</h3>
+              <p class="card-desc">
+                Collaborative prompt engineering workspace for developers to test LLM variables.
+              </p>
+              <div class="card-tags font-mono">
+                <span class="tag-pill">NEXT.JS</span>
+                <span class="tag-pill">AI TOOL</span>
+                <span class="tag-pill">PROD</span>
+              </div>
+              <div class="card-links border-top font-mono">
+                <a href="https://github.com/anjali/promptopia" target="_blank" rel="noopener noreferrer" class="card-link">GITHUB</a>
+                <a href="#" class="card-link">LIVE</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 6: EchoTrail -->
+          <article class="neo-project-card" data-tilt>
+            <div class="card-top-header border-bottom">
+              <span class="card-badge-shape triangle black"></span>
+              <span class="card-meta-year font-mono">2024</span>
+            </div>
+            <div class="card-inner-body">
+              <h3 class="card-title uppercase">ECHO TRAIL</h3>
+              <p class="card-desc">
+                Open-source webhook inspector for logging and debugging webhook payloads.
+              </p>
+              <div class="card-tags font-mono">
+                <span class="tag-pill">GOLANG</span>
+                <span class="tag-pill">DB</span>
+                <span class="tag-pill">OSS</span>
+              </div>
+              <div class="card-links border-top font-mono">
+                <a href="https://github.com/anjali/echotrail" target="_blank" rel="noopener noreferrer" class="card-link">GITHUB</a>
+                <a href="#" class="card-link">LIVE</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 3. ABOUT ME SECTION -->
+      <section id="about" class="about-section-neo">
+        <!-- Floating Overlapping Elements -->
+        <div class="about-overlap-shape blue-circle"></div>
+        <div class="about-overlap-shape red-circle"></div>
+
+        <div class="about-main-container">
+          <!-- Left Column: Avatar -->
+          <div class="about-avatar-column">
+            <div class="avatar-frame border-black shadow-black">
+              <!-- Geometric avatar representation -->
+              <div class="geometric-avatar">
+                <div class="avatar-face"></div>
+                <div class="avatar-eye left"></div>
+                <div class="avatar-eye right"></div>
+                <div class="avatar-mouth"></div>
+                <div class="avatar-hair"></div>
+                <div class="avatar-body"></div>
+                <div class="avatar-collar"></div>
+                <div class="avatar-decoration green-circle"></div>
+                <div class="avatar-decoration red-diamond"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Text & Features List -->
+          <div class="about-text-column">
+            <h2 class="about-title uppercase">About Me</h2>
+            <p class="about-subtitle">
+              I'm Anjali, a passionate full-stack developer obsessed with motion design, creative interfaces, and robust systems. I build projects that bridge the gap between aesthetics and performance.
+            </p>
+
+            <ul class="about-features-list">
+              <!-- Feature 1 -->
+              <li class="about-feature-item border-black">
+                <div class="feature-header">
+                  <span class="feature-dot red"></span>
+                  <h4 class="feature-title uppercase">Creative Thinking</h4>
+                </div>
+                <p class="feature-desc">Approaching problems from multiple angles to design unique solutions.</p>
+              </li>
+
+              <!-- Feature 2 -->
+              <li class="about-feature-item border-black">
+                <div class="feature-header">
+                  <span class="feature-dot blue"></span>
+                  <h4 class="feature-title uppercase">Robust Code</h4>
+                </div>
+                <p class="feature-desc">Writing clean, maintainable, and scalable code that performs.</p>
+              </li>
+
+              <!-- Feature 3 -->
+              <li class="about-feature-item border-black">
+                <div class="feature-header">
+                  <span class="feature-dot yellow"></span>
+                  <h4 class="feature-title uppercase">Constant Learning</h4>
+                </div>
+                <p class="feature-desc">Keeping up with modern tech stacks, frameworks and paradigms.</p>
+              </li>
+
+              <!-- Feature 4 -->
+              <li class="about-feature-item border-black">
+                <div class="feature-header">
+                  <span class="feature-dot green"></span>
+                  <h4 class="feature-title uppercase">Problem Solving</h4>
+                </div>
+                <p class="feature-desc">Resolving complex architectural issues with efficient solutions.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. TOOLBOX (SKILLS) SECTION -->
+      <section id="toolbox" class="toolbox-section-neo">
+        <div class="toolbox-header">
+          <h2 class="toolbox-title uppercase">Toolbox</h2>
+          <span class="toolbox-subtitle font-mono uppercase">My Tech Stack & Tools</span>
+        </div>
+
+        <!-- 12 Cells Skill Grid -->
+        <div class="toolbox-skills-grid">
+          
+          <!-- Cell 1: React -->
+          <div class="skill-cell cell-red border-black" data-skill="react">
+            <span class="skill-name uppercase">React</span>
+            <span class="skill-icon circle white"></span>
+          </div>
+
+          <!-- Cell 2: JavaScript -->
+          <div class="skill-cell cell-white border-black" data-skill="javascript">
+            <span class="skill-name uppercase">JavaScript</span>
+            <span class="skill-icon diamond black"></span>
+          </div>
+
+          <!-- Cell 3: TypeScript -->
+          <div class="skill-cell cell-blue border-black" data-skill="typescript">
+            <span class="skill-name uppercase">TypeScript</span>
+            <span class="skill-icon triangle white"></span>
+          </div>
+
+          <!-- Cell 4: Node.js -->
+          <div class="skill-cell cell-green border-black" data-skill="node">
+            <span class="skill-name uppercase">Node.js</span>
+            <span class="skill-icon circle black"></span>
+          </div>
+
+          <!-- Cell 5: Next.js -->
+          <div class="skill-cell cell-white border-black" data-skill="next">
+            <span class="skill-name uppercase">Next.js</span>
+            <span class="skill-icon diamond black"></span>
+          </div>
+
+          <!-- Cell 6: Go/Golang -->
+          <div class="skill-cell cell-black border-black" data-skill="go">
+            <span class="skill-name uppercase">Go/Golang</span>
+            <span class="skill-icon triangle white"></span>
+          </div>
+
+          <!-- Cell 7: MongoDB -->
+          <div class="skill-cell cell-blue border-black" data-skill="mongodb">
+            <span class="skill-name uppercase">MongoDB</span>
+            <span class="skill-icon circle white"></span>
+          </div>
+
+          <!-- Cell 8: PostgreSQL -->
+          <div class="skill-cell cell-red border-black" data-skill="postgres">
+            <span class="skill-name uppercase">PostgreSQL</span>
+            <span class="skill-icon diamond white"></span>
+          </div>
+
+          <!-- Cell 9: Python -->
+          <div class="skill-cell cell-white border-black" data-skill="python">
+            <span class="skill-name uppercase">Python</span>
+            <span class="skill-icon triangle black"></span>
+          </div>
+
+          <!-- Cell 10: Git & GitHub -->
+          <div class="skill-cell cell-black border-black" data-skill="git">
+            <span class="skill-name uppercase">Git & GitHub</span>
+            <span class="skill-icon circle white"></span>
+          </div>
+
+          <!-- Cell 11: Docker -->
+          <div class="skill-cell cell-green border-black" data-skill="docker">
+            <span class="skill-name uppercase">Docker</span>
+            <span class="skill-icon diamond black"></span>
+          </div>
+
+          <!-- Cell 12: Figma -->
+          <div class="skill-cell cell-white border-black" data-skill="figma">
+            <span class="skill-name uppercase">Figma</span>
+            <span class="skill-icon triangle black"></span>
+          </div>
+
+        </div>
+
+        <!-- Detail display box -->
+        <div class="toolbox-detail-display border-black bg-white shadow-black">
+          <div class="detail-avatar-icon bg-red rounded-full"></div>
+          <div class="detail-content-wrapper">
+            <div class="detail-title uppercase font-display" id="toolbox-detail-title">TOOL DETAILS</div>
+            <div class="detail-text font-sans" id="toolbox-detail-text">
+              SELECT A TOOL FOR DETAILS / PREVIEW — Click on any tool above to see how I apply it in my build process.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. TIMELINE SECTION -->
+      <section id="timeline" class="timeline-section-neo">
+        <h2 class="timeline-title uppercase">Timeline</h2>
+
+        <div class="timeline-container">
+          <!-- Central horizontal bar layout inside wrapper -->
+          
+          <!-- Timeline Entry 1 -->
+          <div class="timeline-entry left">
+            <div class="entry-year-box">
+              <span class="year-num">2022</span>
+              <div class="timeline-connector"></div>
+            </div>
+            <div class="entry-card border-black shadow-black bg-white">
+              <div class="entry-card-header">
+                <span class="entry-dot red"></span>
+                <span class="entry-card-title uppercase">Started My Journey</span>
+              </div>
+              <p class="entry-desc">
+                Discovered the magic of building for the web. Devoted days to learning HTML5, CSS3 layout structures, and JavaScript algorithms. Developed a passion for skeuomorphism and animations.
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Entry 2 -->
+          <div class="timeline-entry right">
+            <div class="entry-year-box">
+              <span class="year-num">2023</span>
+              <div class="timeline-connector"></div>
+            </div>
+            <div class="entry-card border-black shadow-black bg-white">
+              <div class="entry-card-header">
+                <span class="entry-dot blue-diamond"></span>
+                <span class="entry-card-title uppercase">Bootcamp & Core Stack</span>
+              </div>
+              <p class="entry-desc">
+                Joined coding bootcamp, mastered full-stack development. Built core projects in React, Node, and SQL. Deployed several responsive apps with complex backend integration and state management.
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Entry 3 -->
+          <div class="timeline-entry left">
+            <div class="entry-year-box">
+              <span class="year-num">2024</span>
+              <div class="timeline-connector"></div>
+            </div>
+            <div class="entry-card border-black shadow-black bg-white">
+              <div class="entry-card-header">
+                <span class="entry-dot green-triangle"></span>
+                <span class="entry-card-title uppercase">Going Indie & Freelance</span>
+              </div>
+              <p class="entry-desc">
+                Stepped into freelancing. Shipped NexusEye dashboard and retro gaming hub Arcadia. Deep-dived into WebGL using Three.js and complex timelines using GreenSock (GSAP).
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Entry 4 -->
+          <div class="timeline-entry right">
+            <div class="entry-year-box">
+              <span class="year-num">2025</span>
+              <div class="timeline-connector"></div>
+            </div>
+            <div class="entry-card border-black shadow-black bg-white">
+              <div class="entry-card-header">
+                <span class="entry-dot yellow-circle"></span>
+                <span class="entry-card-title uppercase">Full Stack Role</span>
+              </div>
+              <p class="entry-desc">
+                Took up a lead role building AI companions and advanced web systems. Scaled interfaces to 40k+ users, focusing on performant edge computations and interactive animation logic.
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Entry 5 -->
+          <div class="timeline-entry left">
+            <div class="entry-year-box">
+              <span class="year-num">2026</span>
+              <div class="timeline-connector"></div>
+            </div>
+            <div class="entry-card border-black shadow-black bg-white">
+              <div class="entry-card-header">
+                <span class="entry-dot red-circle"></span>
+                <span class="entry-card-title uppercase">Creative Tech Focus</span>
+              </div>
+              <p class="entry-desc">
+                Synthesizing design and algorithms. Pushing the boundaries of web UI aesthetics. Shaking up traditional layouts with high-contrast, tactile interfaces that feel alive.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 6. PLAYGROUND SECTION -->
+      <section id="playground" class="playground-section-neo text-white">
+        <div class="playground-header">
+          <h2 class="playground-title uppercase font-display">Playground</h2>
+          <span class="playground-badge bg-yellow text-black border-black uppercase font-mono">Interactive Area</span>
+        </div>
+
+        <div class="playground-sandbox-outer border-black">
+          <!-- Light interactive frame -->
+          <div class="playground-sandbox bg-white text-black" id="drag-sandbox">
+            <div class="sandbox-instructions font-mono">
+              DRAG & BOUNCE THE GEOMETRIC SHAPES AROUND THE CANVAS!
+            </div>
+            
+            <!-- Draggable Shapes in sandbox -->
+            <div class="sandbox-shape shape-red-square drag-bounce" id="box-red-square"></div>
+            <div class="sandbox-shape shape-yellow-triangle drag-bounce" id="box-yellow-triangle"></div>
+            <div class="sandbox-shape shape-blue-circle drag-bounce" id="box-blue-circle"></div>
+            <div class="sandbox-shape shape-green-circle drag-bounce" id="box-green-circle"></div>
+            <div class="sandbox-shape shape-black-square drag-bounce" id="box-black-square"></div>
+            <div class="sandbox-shape shape-small-red-circle drag-bounce" id="box-small-red-circle"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FOOTER & CTA SECTION -->
+      <section id="contact" class="footer-cta-section-neo bg-black text-white">
+        <!-- Background Overlay Shapes -->
+        <div class="footer-bg-shape footer-circle-red"></div>
+        <div class="footer-bg-shape footer-triangle-yellow"></div>
+        <div class="footer-bg-shape footer-rect-blue"></div>
+
+        <div class="footer-content-wrapper">
+          <h2 class="cta-heading uppercase">
+            LET'S BUILD <br><span class="text-yellow">SOMETHING</span> <span class="text-red">AMAZING.</span>
+          </h2>
+
+          <div class="footer-interactive-row">
+            <a href="mailto:hello@anjali.dev" class="footer-email-card">
+              <svg class="envelope-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span class="email-text">hello@anjali.dev</span>
+              <span class="cursor-line">|</span>
+            </a>
+          </div>
+
+          <!-- Social Media Cards Row -->
+          <div class="social-icons-row">
+            <!-- GitHub: Red Square, Yellow Shadow -->
+            <a href="https://github.com/0xanjalii" target="_blank" rel="noopener noreferrer" class="social-icon-btn github-btn" aria-label="GitHub">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+            </a>
+            
+            <!-- LinkedIn: Blue Circle, Red Shadow -->
+            <a href="https://linkedin.com/in/anjali" target="_blank" rel="noopener noreferrer" class="social-icon-btn linkedin-btn" aria-label="LinkedIn">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+
+            <!-- Twitter: Yellow Diamond, Green Shadow -->
+            <div class="social-icon-diamond-wrap">
+              <a href="https://x.com/0xanjalii" target="_blank" rel="noopener noreferrer" class="social-icon-btn twitter-btn" aria-label="Twitter">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                </svg>
+              </a>
+            </div>
+          </div>          <!-- Bottom Meta/Copyright Bar -->
+          <footer class="bottom-copyright-bar">
+            <span class="meta-dot red"></span>
+            <span class="copyright-text">© 2026 ANJALI</span>
+            <span class="meta-square blue"></span>
+          </footer>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>
